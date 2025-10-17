@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Care Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF8EB2;
+            --primary-light: #FFB6D0;
+            --primary-dark: #FF6B9C;
+            --secondary: #A3D9FF;
+            --accent: #FFD166;
+            --bg: #FFF9FB;
+            --card: #FFFFFF;
+            --text: #555555;
+            --text-light: #888888;
+            --success: #2DBE6B;
+            --border: #FFE6EE;
+            --shadow: 0 8px 25px rgba(255, 142, 178, 0.15);
+            --radius: 20px;
+        }
+
+        .female-theme {
+            --primary: #E75480;
+            --primary-light: #FFB6D0;
+            --primary-dark: #D81B60;
+            --secondary: #FF8EB2;
+            --accent: #FFD166;
+            --bg: #FFF9FB;
+            --border: #FFE6EE;
+            --shadow: 0 8px 25px rgba(231, 84, 128, 0.15);
+        }
+
+        .male-theme {
+            --primary: #1E88E5;
+            --primary-light: #64B5F6;
+            --primary-dark: #0D47A1;
+            --secondary: #42A5F5;
+            --accent: #29B6F6;
+            --bg: #F3F9FF;
+            --border: #E3F2FD;
+            --shadow: 0 8px 25px rgba(30, 136, 229, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .gh-wrap {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+            transition: all 0.5s ease;
+        }
+
+        .gh-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .gh-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .gh-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            animation: bounce 2s infinite;
+        }
+
+        .gh-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .gh-sub {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gh-content {
+            padding: 30px 25px;
+        }
+
+        .gh-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .gh-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .q-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .q-title i {
+            margin-right: 10px;
+            background: var(--primary-light);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .opts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .opt-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .opt-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: pulse 0.5s;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            animation: wiggle 0.5s;
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn.ghost:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .progress {
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 10px;
+            flex: 1;
+            max-width: 200px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .result-wrap {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--bg), var(--card));
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .result-nick {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid var(--border);
+            font-weight: 800;
+            color: var(--secondary);
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-desc {
+            color: var(--text-light);
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .related-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .related-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .share-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        .share-btn {
+            padding: 10px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .share-btn.facebook { color: #1877F2; border-color: #1877F2; }
+        .share-btn.whatsapp { color: #25D366; border-color: #25D366; }
+        .share-btn.twitter { color: #1DA1F2; border-color: #1DA1F2; }
+        .share-btn.instagram { color: #E4405F; border-color: #E4405F; }
+        .share-btn.copy { color: var(--primary); border-color: var(--primary); }
+
+        .copy-ok {
+            color: var(--success);
+            font-weight: 700;
+            margin-left: 10px;
+            animation: fadeIn 0.5s;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Cute Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: translateY(-3px) rotate(0); }
+            25% { transform: translateY(-3px) rotate(-2deg); }
+            75% { transform: translateY(-3px) rotate(2deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .gh-header {
+                padding: 25px 20px;
+            }
+            
+            .gh-title {
+                font-size: 24px;
+            }
+            
+            .gh-sub {
+                font-size: 15px;
+            }
+            
+            .gh-content {
+                padding: 20px 15px;
+            }
+            
+            .result-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .opt-btn {
+                min-width: calc(50% - 10px);
+            }
+            
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .progress {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .opt-btn {
+                min-width: 100%;
+            }
+            
+            .share-btn {
+                flex: 1;
+                min-width: calc(50% - 10px);
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gh-wrap" id="glowHubGen">
+            <div class="gh-header">
+                <div class="gh-logo">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <h1 class="gh-title">GlowHub — Skin Care Hack Generator</h1>
+                <p class="gh-sub">Answer 10 quick questions & get your personalized routine + article (1 main + 1 related).</p>
+            </div>
+
+            <div class="gh-content">
+                <form id="ghForm" class="gh-form" onsubmit="return false;"></form>
+
+                <div id="ghActions" class="actions" style="display:none">
+                    <button id="ghGet" class="btn">
+                        <i class="fas fa-magic"></i> Get My Plan
+                    </button>
+                    <button id="ghReset" class="btn ghost" type="button">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <div class="progress">
+                        <span id="ghProgress">Answered 0/10</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="ghProgressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ghResult" style="display:none" class="result-wrap">
+                    <div class="result-header">
+                        <div>
+                            <div class="result-title" id="ghResTitle">Your Personalized Glow Plan</div>
+                            <div class="result-nick" id="ghResNick">GlowHub-Star</div>
+                        </div>
+                        <div>
+                            <a id="ghReadBtn" class="btn" href="#" target="_blank" rel="noopener">
+                                <i class="fas fa-book-open"></i> Read Article
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="result-desc" id="ghResDesc">
+                        We matched your answers to one main guide. Explore the main article plus one related read below.
+                    </div>
+
+                    <div id="ghRelated"></div>
+
+                    <div class="share-row">
+                        <button class="share-btn facebook" id="ghFB">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                        <button class="share-btn whatsapp" id="ghWA">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="share-btn twitter" id="ghTW">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </button>
+                        <button class="share-btn instagram" id="ghIG">
+                            <i class="fab fa-instagram"></i> Copy for IG
+                        </button>
+                        <button class="share-btn copy" id="ghCopy">
+                            <i class="fas fa-link"></i> Copy Link
+                        </button>
+                        <div id="ghCopyOK"></div>
+                    </div>
+
+                    <div class="footer">
+                        Powered by <strong>GlowHub</strong> — share your glow ✨
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ========= ARTICLES ========= */
+        const articles = {
+            'oily_summer': { 
+                title: "Best Skincare Routine for Oily Skin in Hot Climates – Fresh Glow Plan ✨", 
+                link: "https://skillzoo.blogspot.com/2025/09/best-skincare-routine-for-oily-skin-in.html",
+                related: 'acne_hot'
+            },
+            'dry_winter': { 
+                title: "Dry Skin in Cold Weather? Skin Care Top Tips", 
+                link: "https://skillzoo.blogspot.com/2025/10/dry-skin-in-cold-weather-skin-care-top.html",
+                related: 'sensitive_winter'
+            },
+            'combination_moderate': { 
+                title: "Combination Skin in Moderate Weather? Balance Glow Routine", 
+                link: "https://skillzoo.blogspot.com/2025/10/combination-skin-in-moderate-weather.html",
+                related: 'combination_summer'
+            },
+            'oily_hot': { 
+                title: "Oily Skin in Hot Weather? Follow the Fresh Glow Routine", 
+                link: "https://skillzoo.blogspot.com/2025/10/oily-skin-in-hot-weather-follow-fresh.html",
+                related: 'mens_oily_summer'
+            },
+            'dull_summer': { 
+                title: "How to Get Glowing Skin in Summer — Easy Routine for Dull Skin", 
+                link: "https://skillzoo.blogspot.com/2025/10/gentle-glow-routine-best-skincare-for.html",
+                related: 'glow_dull'
+            },
+            'glow_dull': { 
+                title: "How to Fix Dull Skin in Summer – Simple Skincare Routine", 
+                link: "https://skillzoo.blogspot.com/2025/10/glow-routine-for-dull-skin-simple.html",
+                related: 'lifestyle_glow'
+            },
+            'acne_hot': { 
+                title: "How to Care for Acne-Prone Skin in Hot Weather Naturally", 
+                link: "https://skillzoo.blogspot.com/2025/10/clear-glow-routine-for-acne-prone-skin.html",
+                related: 'mens_acne'
+            },
+            'dry_hot': { 
+                title: "How to Keep Dry Skin Soft and Moisturized in Hot Weather", 
+                link: "https://skillzoo.blogspot.com/2025/10/hydration-glow-routine-for-dry-skin-in.html",
+                related: 'water_glow'
+            },
+            'sensitive_winter': { 
+                title: "Best Winter Skincare Routine for Sensitive Skin", 
+                link: "https://skillzoo.blogspot.com/2025/10/calm-glow-routine-for-sensitive-skin-in.html",
+                related: 'mens_sensitive'
+            },
+            'combination_summer': { 
+                title: "Best Summer Skincare Routine for Combination Skin", 
+                link: "https://skillzoo.blogspot.com/2025/10/balanced-glow-routine-for-combination.html",
+                related: 'combination_autumn'
+            },
+            'combination_autumn': { 
+                title: "How to Care for Combination Skin in Autumn", 
+                link: "https://skillzoo.blogspot.com/2025/10/autumn-glow-routine-for-combination-skin.html",
+                related: 'combination_moderate'
+            },
+            'normal_winter': { 
+                title: "Winter Skincare Routine for Normal Skin", 
+                link: "https://skillzoo.blogspot.com/2025/10/hydration-routine-for-normal-skin-in.html",
+                related: 'dry_winter'
+            },
+            'lifestyle_glow': { 
+                title: "How to Get Glowing Skin Naturally – Best Skincare Tips", 
+                link: "https://skillzoo.blogspot.com/2025/10/glowing-skin-secrets-lifestyle-and.html",
+                related: 'diet_glow'
+            },
+            'diet_glow': { 
+                title: "What to Eat for Glowing Skin Naturally", 
+                link: "https://skillzoo.blogspot.com/2025/10/glowing-skin-diet-plan-what-to-eat-for.html",
+                related: 'nutrition_guide'
+            },
+            'water_glow': { 
+                title: "How Drinking Water Improves Skin Glow Naturally", 
+                link: "https://skillzoo.blogspot.com/2025/10/hydration-and-skin-glow-secrets-how.html",
+                related: 'diet_glow'
+            },
+            'sleep_skin': { 
+                title: "Does Sleep Improve Your Skin? Here's What Science Says", 
+                link: "https://skillzoo.blogspot.com/2025/10/beauty-sleep-secrets-how-sleep.html",
+                related: 'stress_skin'
+            },
+            'stress_skin': { 
+                title: "How to Reduce Stress for Healthier Glowing Skin", 
+                link: "https://skillzoo.blogspot.com/2025/10/stress-and-skin-health-how-to-stay-calm.html",
+                related: 'lifestyle_glow'
+            },
+            'pollution_skin': { 
+                title: "How Pollution Affects Your Skin and Tips to Protect It", 
+                link: "https://skillzoo.blogspot.com/2025/10/how-pollution-affects-your-skin-and.html",
+                related: 'lifestyle_glow'
+            },
+            'exercise_skin': { 
+                title: "How Exercise Gives You Glowing Skin Naturally", 
+                link: "https://skillzoo.blogspot.com/2025/10/the-link-between-exercise-and-healthy.html",
+                related: 'lifestyle_glow'
+            },
+            'nutrition_guide': { 
+                title: "What to Eat for Clear and Glowing Skin (Men & Women Guide)", 
+                link: "https://skillzoo.blogspot.com/2025/10/inside-out-beauty-how-nutrition-shapes.html",
+                related: 'diet_glow'
+            },
+            'mens_oily_summer': { 
+                title: "How to Control Men's Oily Skin Naturally in Summer", 
+                link: "https://skillzoo.blogspot.com/2025/10/how-to-control-mens-oily-skin-naturally.html",
+                related: 'oily_hot'
+            },
+            'mens_dry_winter': { 
+                title: "How to Hydrate Dry Skin Naturally in Winter for Men", 
+                link: "https://skillzoo.blogspot.com/2025/10/how-to-hydrate-dry-skin-naturally-in.html",
+                related: 'dry_winter'
+            },
+            'mens_acne': { 
+                title: "How to Control Acne and Pimples Naturally for Men", 
+                link: "https://skillzoo.blogspot.com/2025/10/how-to-control-acne-and-pimples.html",
+                related: 'acne_hot'
+            },
+            'mens_sensitive': { 
+                title: "How to Take Care of Sensitive Skin for Men Year-Round", 
+                link: "https://skillzoo.blogspot.com/2025/10/how-to-take-care-of-sensitive-skin-for.html",
+                related: 'sensitive_winter'
+            }
+        };
+
+        /* ========= QUESTIONS ========= */
+        const questions = [
+            {key:'gender', q:"Gender", opts:[{v:'female',t:'Female'},{v:'male',t:'Male'},{v:'other',t:'Other'}]},
+            {key:'age', q:"Age Range", opts:[{v:'under18',t:'Under 18'},{v:'18-30',t:'18-30'},{v:'31-45',t:'31-45'},{v:'46+',t:'46+'}]},
+            {key:'weather', q:"Climate right now", opts:[{v:'hot',t:'Hot / Humid'},{v:'mild',t:'Mild / Moderate'},{v:'cold',t:'Cold / Dry'}]},
+            {key:'skinType', q:"Skin Type", opts:[{v:'oily',t:'Oily'},{v:'dry',t:'Dry'},{v:'combination',t:'Combination'},{v:'sensitive',t:'Sensitive'},{v:'normal',t:'Normal'}]},
+            {key:'concern', q:"Main Skin Concern", opts:[{v:'acne',t:'Acne / Breakouts'},{v:'aging',t:'Aging / Wrinkles'},{v:'sensitivity',t:'Sensitivity / Redness'},{v:'dull',t:'Dullness / Texture'},{v:'pore',t:'Large Pores / Shine'}]},
+            {key:'makeup', q:"Use makeup often?", opts:[{v:0,t:'Never'},{v:1,t:'Sometimes'},{v:2,t:'Daily'}]},
+            {key:'diet', q:"Diet (Mostly healthy or high fried/sugary?)", opts:[{v:'healthy',t:'Mostly healthy'},{v:'mixed',t:'Mixed'},{v:'unhealthy',t:'High fried/sugary'}]},
+            {key:'sleep', q:"Sleep hours per night", opts:[{v:'lt6',t:'<6 hrs'},{v:'6-8',t:'6-8 hrs'},{v:'8+',t:'8+ hrs'}]},
+            {key:'exercise', q:"Exercise frequency", opts:[{v:'never',t:'Never'},{v:'1-3',t:'1-3/wk'},{v:'4+',t:'4+/wk'}]},
+            {key:'water', q:"Water intake per day", opts:[{v:'lt1',t:'<1 L'},{v:'1-2',t:'1-2 L'},{v:'2+',t:'2+ L'}]}
+        ];
+
+        /* utility */
+        function el(tag,cls,txt){ 
+            const e=document.createElement(tag); 
+            if(cls) e.className=cls; 
+            if(txt!==undefined) e.innerHTML=txt; 
+            return e; 
+        }
+
+        /* Theme switching function */
+        function switchTheme(gender) {
+            document.body.classList.remove('female-theme', 'male-theme');
+            if (gender === 'female') {
+                document.body.classList.add('female-theme');
+            } else if (gender === 'male') {
+                document.body.classList.add('male-theme');
+            }
+        }
+
+        /* render form */
+        const form = document.getElementById('ghForm');
+        const answers = {};
+        const icons = ['fas fa-venus-mars', 'fas fa-birthday-cake', 'fas fa-cloud-sun', 'fas fa-user', 'fas fa-heart', 
+                      'fas fa-palette', 'fas fa-utensils', 'fas fa-moon', 'fas fa-running', 'fas fa-tint'];
+        
+        questions.forEach((q,qi)=>{
+            const box = el('div','gh-card');
+            const title = el('div','q-title',`<i class="${icons[qi]}"></i> ${qi+1}. ${q.q}`);
+            box.appendChild(title);
+            const opts = el('div','opts');
+            q.opts.forEach(opt=>{
+                const b = el('button','opt-btn',opt.t);
+                b.type='button';
+                b.addEventListener('click',()=>{
+                    // toggle active
+                    const siblings = b.parentElement.querySelectorAll('.opt-btn');
+                    siblings.forEach(s=>s.classList.remove('active'));
+                    b.classList.add('active');
+                    answers[q.key]=opt.v;
+                    
+                    // If this is the gender question, switch theme
+                    if (q.key === 'gender') {
+                        switchTheme(opt.v);
+                    }
+                    
+                    updateProgress();
+                });
+                opts.appendChild(b);
+            });
+            box.appendChild(opts);
+            form.appendChild(box);
+        });
+
+        /* show actions */
+        function updateProgress(){
+            const filled = Object.keys(answers).length;
+            document.getElementById('ghProgress').textContent = `Answered ${filled}/${questions.length}`;
+            document.getElementById('ghProgressFill').style.width = `${(filled/questions.length)*100}%`;
+            document.getElementById('ghActions').style.display = filled>0 ? 'flex' : 'none';
+        }
+
+        /* pick main article */
+        function pickKey(ans){
+            const st = ans.skinType||'normal';
+            const concern = ans.concern||'dull';
+            const weather = ans.weather||'mild';
+            const gender = ans.gender||'other';
+
+            if(gender==='male'){
+                if(st==='oily' && weather==='hot') return 'mens_oily_summer';
+                if(st==='dry' && weather==='cold') return 'mens_dry_winter';
+                if(concern==='acne') return 'mens_acne';
+                if(st==='sensitive') return 'mens_sensitive';
+                return 'mens_oily_summer';
+            }
+
+            if(st==='oily' && weather==='hot' && (concern==='acne' || concern==='pore')) return 'acne_hot';
+            if(st==='oily' && weather==='hot') return 'oily_hot';
+            if(st==='dry' && weather==='cold') return 'dry_winter';
+            if(st==='dry' && weather==='hot') return 'dry_hot';
+            if(st==='combination' && weather==='mild') return 'combination_moderate';
+            if(st==='combination' && weather==='hot') return 'combination_summer';
+            if(st==='combination' && weather==='cold') return 'combination_autumn';
+            if(st==='sensitive' && weather==='cold') return 'sensitive_winter';
+            if(concern==='dull' && weather==='hot') return 'dull_summer';
+            if(concern==='acne' && weather==='hot') return 'acne_hot';
+            if(concern==='aging') return 'diet_glow';
+            if(ans.diet==='unhealthy') return 'diet_glow';
+            return 'lifestyle_glow';
+        }
+
+        /* nickname map */
+        function makeNick(key){
+            const n = {
+                'oily_summer':'FreshGlow',
+                'oily_hot':'FreshGlow',
+                'acne_hot':'ClearGlow',
+                'dry_winter':'WinterSoft',
+                'dry_hot':'DewKeeper',
+                'combination_moderate':'BalancePro',
+                'combination_summer':'ComboCool',
+                'combination_autumn':'AutumnGlow',
+                'sensitive_winter':'CalmGlow',
+                'dull_summer':'SunRefresh',
+                'glow_dull':'GlowFixer',
+                'lifestyle_glow':'GlowGuide',
+                'diet_glow':'NutriGlow',
+                'water_glow':'HydraGlow',
+                'sleep_skin':'BeautySleeper',
+                'stress_skin':'CalmSkin',
+                'pollution_skin':'UrbanShield',
+                'exercise_skin':'FitGlow',
+                'nutrition_guide':'InsideGlow',
+                'mens_oily_summer':'FreshGuy',
+                'mens_dry_winter':'WinterMan',
+                'mens_acne':'ClearGuy',
+                'mens_sensitive':'CalmGuy'
+            };
+            return n[key] || 'GlowHub-Star';
+        }
+
+        /* build related HTML */
+        function buildRelated(mainKey){
+            const container = document.getElementById('ghRelated');
+            container.innerHTML = '';
+            
+            const relatedKey = articles[mainKey].related;
+            if(!articles[relatedKey]) return;
+            
+            const item = el('div','related-item');
+            const left = el('div','',`<div style="font-weight:700; margin-bottom:5px;">Related Article</div><strong style="font-weight:800">${articles[relatedKey].title}</strong>`);
+            const right = el('div','');
+            const a = el('a','btn','Read');
+            a.href = articles[relatedKey].link;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.style.padding = '8px 16px';
+            a.style.fontSize = '14px';
+            right.appendChild(a);
+            item.appendChild(left);
+            item.appendChild(right);
+            container.appendChild(item);
+        }
+
+        /* Get Plan click */
+        document.getElementById('ghGet').addEventListener('click', ()=>{
+            if(Object.keys(answers).length < 4){
+                alert('Please answer at least 4 questions so we can match a routine.');
+                return;
+            }
+            const key = pickKey(answers);
+            const art = articles[key] || articles['lifestyle_glow'];
+            const nick = makeNick(key);
+
+            document.getElementById('ghResTitle').textContent = art.title;
+            document.getElementById('ghResNick').textContent = nick;
+            document.getElementById('ghResDesc').textContent = `Based on your answers (${answers.skinType||'unknown'} • ${answers.weather||'unknown'}) — main suggestion and one related read.`;
+            document.getElementById('ghReadBtn').href = art.link;
+
+            buildRelated(key);
+            document.getElementById('ghResult').style.display = 'block';
+            document.getElementById('ghResult').scrollIntoView({behavior:'smooth'});
+        });
+
+        /* reset */
+        document.getElementById('ghReset').addEventListener('click', ()=>{
+            Object.keys(answers).forEach(k=>delete answers[k]);
+            document.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('active'));
+            document.getElementById('ghProgress').textContent = `Answered 0/${questions.length}`;
+            document.getElementById('ghProgressFill').style.width = '0%';
+            document.getElementById('ghActions').style.display = 'none';
+            document.getElementById('ghResult').style.display = 'none';
+            // Reset to default theme
+            document.body.classList.remove('female-theme', 'male-theme');
+        });
+
+        /* share handlers */
+        function openWin(u){ window.open(u,'sharer','toolbar=0,status=0,width=630,height=470'); }
+        document.getElementById('ghFB').addEventListener('click', ()=> {
+            const link = document.getElementById('ghReadBtn').href || window.location.href;
+            openWin(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`);
+        });
+        document.getElementById('ghWA').addEventListener('click', ()=> {
+            const link = document.getElementById('ghReadBtn').href || window.location.href;
+            const text = `I found my skincare routine on GlowHub: ${document.getElementById('ghResTitle').textContent} — ${link}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        });
+        document.getElementById('ghTW').addEventListener('click', ()=> {
+            const link = document.getElementById('ghReadBtn').href || window.location.href;
+            openWin(`https://twitter.com/intent/tweet?text=${encodeURIComponent('Check this skincare routine from GlowHub: ' + document.getElementById('ghResTitle').textContent)}&url=${encodeURIComponent(link)}`);
+        });
+        document.getElementById('ghIG').addEventListener('click', ()=> {
+            const link = document.getElementById('ghReadBtn').href || window.location.href;
+            const caption = `Just got my routine from GlowHub ✨\n${document.getElementById('ghResTitle').textContent}\n${link}\n\n#GlowHub #SkinHack`;
+            navigator.clipboard?.writeText(caption).then(()=> {
+                document.getElementById('ghCopyOK').innerHTML = '<span class="copy-ok">Caption copied — paste into Instagram / Snapchat</span>';
+            }).catch(()=> alert('Copy failed — please copy manually: ' + caption));
+        });
+        document.getElementById('ghCopy').addEventListener('click', ()=> {
+            const link = document.getElementById('ghReadBtn').href || window.location.href;
+            navigator.clipboard?.writeText(link).then(()=> {
+                document.getElementById('ghCopyOK').innerHTML = '<span class="copy-ok">Link copied!</span>';
+                setTimeout(()=> document.getElementById('ghCopyOK').innerHTML = '',2500);
+            }).catch(()=> alert('Copy failed — please copy manually: ' + link));
+        });
+
+        /* initial UX */
+        updateProgress();
+    </script>
+</body>
+</html>
